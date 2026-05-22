@@ -1,0 +1,13 @@
+import pandas as p
+link = 'https://raw.githubusercontent.com/datasciencedojo/datasets/master/titanic.csv'
+df = p.read_csv(link)
+
+ew=p.ExcelWriter('055-Output.xlsx')
+
+
+gb = df.groupby(['Sex', 'Pclass'])
+for key, df1 in gb:
+    shtname = key[0] + '-' + str(key[1])
+    df1.to_excel(ew,sheet_name= shtname)
+ew._save()
+
